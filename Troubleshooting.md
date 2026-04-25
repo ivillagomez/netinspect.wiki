@@ -62,7 +62,7 @@
 **Ruckus One returns no data**
 - Confirm `client_id`, `client_secret`, and `tenant_id` are all correct
 - `tenant_id` is in the portal URL: `asia.ruckus.cloud/<tenantId>/...`
-- Verify `base_url` matches your region: `api.asia.ruckus.cloud` / `api.eu.ruckus.cloud` / `api.ruckus.cloud`
+- Verify the correct **Region** is selected in Settings (North America / Europe / Asia Pacific)
 
 **Aruba Central returns no data**
 - Verify `client_id`, `client_secret`, and `customer_id` are all correct

@@ -45,13 +45,16 @@ aruba_switches:
 
 # ── Ruckus One ────────────────────────────────────────────────────────────────
 ruckus_r1:
-  base_url: "https://api.asia.ruckus.cloud"
+  # base_url is set by the Region selector in Settings UI.
+  # Direct YAML: https://api.ruckus.cloud | https://api.eu.ruckus.cloud | https://api.asia.ruckus.cloud
+  base_url: "https://api.ruckus.cloud"
   client_id: "YOUR_CLIENT_ID"
   client_secret: "YOUR_CLIENT_SECRET"
   tenant_id: "YOUR_TENANT_ID"
 
 # ── Aruba Central ─────────────────────────────────────────────────────────────
 aruba_central:
+  # base_url is fixed — set automatically by the Settings UI.
   base_url: "https://apigw-prod2.central.arubanetworks.com"
   client_id: "YOUR_CLIENT_ID"
   client_secret: "YOUR_CLIENT_SECRET"
@@ -59,6 +62,7 @@ aruba_central:
 
 # ── ExtremeCloud IQ ───────────────────────────────────────────────────────────
 extreme_iq:
+  # base_url is fixed — set automatically by the Settings UI.
   base_url: "https://extremecloudiq.com"
   api_key: "YOUR_API_KEY"
 
@@ -145,7 +149,7 @@ The token only needs **read-only** access: Monitor, Network, Firewall.
 1. Portal → **Administration → Settings → Application Tokens** → Create new token
 2. Copy **Client ID** and **Client Secret**
 3. **Tenant ID** is in the portal URL: `asia.ruckus.cloud/<tenantId>/...`
-4. Set `base_url` to your regional API: `https://api.asia.ruckus.cloud` / `https://api.eu.ruckus.cloud`
+4. In Settings, select your **Region** (North America / Europe / Asia Pacific) — the API URL is set automatically
 
 ---
 
@@ -154,7 +158,6 @@ The token only needs **read-only** access: Monitor, Network, Firewall.
 1. Portal → **Account Home → API Gateway → System Apps & Tokens** → Create new token
 2. Copy **Client ID** and **Client Secret**
 3. **Customer ID** is under Account Settings or in the portal URL
-4. Set `base_url` to your regional gateway
 
 ---
 

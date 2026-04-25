@@ -11,6 +11,17 @@ When deploying:
 
 ---
 
+## Before exposing publicly (internet-facing)
+
+If you plan to expose NetInspect outside a trusted private LAN:
+
+1. **Set an API key** — Settings → Server → `api_key`
+2. **Lock down CORS** — Settings → Server → `allowed_origins`, e.g. `["https://netinspect.example.com"]`. The default `"*"` is safe on a private LAN but should be restricted for public deployments.
+3. **Use TLS** — put it behind a reverse proxy (nginx, Caddy, Traefik) with a valid certificate.
+4. **Firewall** — restrict inbound HTTPS to your intended users only.
+
+---
+
 ## Security hardening (active by default)
 
 | Control | Description |

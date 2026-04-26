@@ -179,6 +179,24 @@ The token only needs **read-only** access: Monitor, Network, Firewall.
 
 ---
 
+## Config Profiles
+
+Config Profiles are named snapshots of the full `config.yaml`, managed through the **Profiles** button in the UI — nothing to edit in `config.yaml` directly.
+
+Profiles are stored as separate YAML files in a `profiles/` directory next to `config.yaml`:
+
+```
+/app/data/
+  config.yaml          ← active configuration
+  profiles/
+    Site-A.yaml        ← saved profile
+    Customer-B.yaml    ← saved profile
+```
+
+Each profile file is written atomically with `0600` permissions. See the [Usage Guide](Usage-Guide) for how to save, load, and delete profiles from the UI.
+
+---
+
 ## Global switch credentials
 
 `switch_credentials` defines a single username and password shared across all SSH switches. Any switch that does **not** have its own `username`/`password` inherits these at runtime. The same credentials are automatically used for RESTCONF and AOS-CX REST API connections when dedicated credentials are not set.
